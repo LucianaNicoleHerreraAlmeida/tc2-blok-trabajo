@@ -1,0 +1,35 @@
+---
+interface Props {
+  texto: string;
+  href: string;
+  detalle?: string; // texto pequeño a la izquierda (opcional)
+}
+
+const { texto, href, detalle } = Astro.props;
+const externo = href.startsWith("http");
+---
+
+<div
+  class="barra-fija fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-borde bg-fondo px-4 py-3 md:hidden"
+>
+  {detalle && <p class="flex-1 text-sm leading-tight text-texto-suave">{detalle}</p>}
+  <a
+    href={href}
+    target={externo ? "_blank" : undefined}
+    rel={externo ? "noopener" : undefined}
+    class:list={[
+      "inline-flex items-center justify-center rounded-marca bg-marca px-5 py-3 font-bold text-marca-contraste borde-marca",
+      !detalle && "flex-1",
+    ]}
+  >
+    {texto}
+  </a>
+</div>
+
+<style is:global>
+  @media (width < 48rem) {
+    body:has(.barra-fija) {
+      padding-bottom: 5rem;
+    }
+  }
+</style>
